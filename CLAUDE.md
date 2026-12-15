@@ -104,12 +104,16 @@ bin/ roms/ wavs/ sf2/ logs/ dist/   git管理外
   (ユーザーからの情報)。`-Pull`/`-Build`相当も無い。
 - 実起動の確認は、リポジトリルートで`bin/fitom_cli.exe config/profiles/<name>.profile.json`
   を起動し`logs/fitom.log`を読む。複数のプロファイルをまとめて確かめるときは
-  `tools/launch_check/launch_all.ps1`(`-Name`で絞れる)を使う。1本ずつ起動して止め、
-  `HWPort opened`・`Device added`・`Failed to create HWPort`・`unknown chip`・エラー・
-  警告の件数と警告の種類を出し、ログを`logs/launch_check/`へ退避する。
+  `tools/launch_check/launch_all.ps1`(`-Name`で絞れる)を使う。1本ずつ起動し、初期化が
+  終わる(ログに`FITOM initialized`が出る)のを待って止め、`HWPort opened`・`Device added`・
+  `Failed to create HWPort`・`unknown chip`・エラー・警告の件数と警告の種類を出し、
+  ログを`logs/launch_check/`へ退避する。初期化が終わる前に止まったプロファイルは不合格にする。
   `fitom_cli`はSIGINTで終了しないため、手で回すときは`Start-Process -PassThru`→
   `Stop-Process -Force`→`WaitForExit()`で1本ずつ確実に止めてからログを読む(残った
-  プロセスがログを掴んだまま次が起動するとログが混ざる)。
+  プロセスがログを掴んだまま次が起動するとログが混ざる)。止めるのは`FITOM initialized`が
+  出てからにする。初期化にかかる時間は一定せず(`fitom_cli`はログと同じ内容をコンソールにも
+  出し、隠した窓のコンソールへ出すと数十秒かかることがある)、途中で止めたログには、
+  バンクの読み込みの後に出る警告(空のバンク等)が入らない。
 - 起動ログの警告は、変更の前後で件数と種類を比べる。既知の警告は`docs/STATUS.md`
   4節に載っている。
 - `docs/manuals/emu_profiles.md`の「通常モードのパッチバンク」「ドラムキット」の表は、

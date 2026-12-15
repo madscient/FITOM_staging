@@ -40,28 +40,28 @@ SF2(FitomSf2IF)デバイスを持つ。
 ## 2. `bin/`
 
 `bin/`はgit管理外で、マシンごとに中身が違う。下の表は、最後にビルドしたマシンで
-2026年10月24日にRelease版をビルドし、`setup.ps1`で配置したときのコミット(worklog 3.70)。
-他のマシンの`bin/`がこの状態だとは限らない。そのマシンの`bin/`の中身は
+2026年12月15日に`.\setup.ps1 -Pull -Build`でRelease版をビルドし、配置したときのコミット
+(worklog 3.87)。他のマシンの`bin/`がこの状態だとは限らない。そのマシンの`bin/`の中身は
 `bin/build_info.json`で分かる(`setup.ps1`が書く)。
 
 | リポジトリ | コミット |
 |---|---|
-| FITOM_X | `b7c1e4c` |
-| FitomEmuIF | `87d0a6c` |
-| FitomHwIF | `a2357ea` |
-| FitomSf2IF | `ae15e91` |
-| YMEngine | `3600db7` |
+| FITOM_X | `503ff47` |
+| FitomEmuIF | `3d16a0f` |
+| FitomHwIF | `99e74b3` |
+| FitomSf2IF | `b64b307` |
+| YMEngine | `a064abb`(ymfmはymfm-fixの`e994e1e`) |
 | FMgenEngine | `4e3e82e` |
-| DSAemuEngine | `46c2fbe` |
+| DSAemuEngine | `16906c1` |
 | EPSGemuEngine | `72f70d6` |
 | SAASoundEngine | `7c30ab4` |
 | DSGemuEngine | `f7834f6` |
 | Y8960emu | `40298b9` |
 | FITOM_patch_editor | `e2e0ecc` |
 
-この状態で全17プロファイルを`bin/fitom_cli.exe`で起動し、`Failed to create HWPort`・
-`unknown chip`が0件であることを確認した(**確認済み**、2026年10月24日)。出た警告は
-4節の既知の項目(`emu_psg_stereo`)だけ。
+この状態で全17プロファイルを`tools/launch_check/launch_all.ps1`で起動し、全プロファイルで
+初期化が終わり、`Failed to create HWPort`・`unknown chip`・エラーが0件であることを確認した
+(**確認済み**、2026年12月16日)。出た警告は4節の既知の項目(`emu_psg_stereo`)だけ。
 `fitom_hw.dll`(FitomHwIF)も配置されている。
 ## 3. ドキュメント
 
