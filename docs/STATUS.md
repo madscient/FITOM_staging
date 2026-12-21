@@ -64,7 +64,7 @@ SF2(FitomSf2IF)デバイスを持つ。
 (**確認済み**、2026年12月16日)。出た警告は4節の既知の項目(`emu_psg_stereo`)だけ。
 `fitom_hw.dll`(FitomHwIF)も配置されている。
 
-`config_schema/`はFITOM_X `2d2eb19`の写しで、上の表のFITOM_Xより新しい。`2d2eb19`で
+`config_schema/`はFITOM_X `8e60629`の写しで、上の表のFITOM_Xより新しい。`2d2eb19`で
 `*.samplezonebank.json`に足された`wave_table_header`(OPL4 AWMで、純正ROMを残してRAMに足した
 波形384〜511番のヘッダ表の位置)を書いたバンクは、スキーマの検証は通るが、上の表のFITOM_Xでは
 この項目が黙って無視され、384番以降の波形が正しく鳴らない(FITOM_X側からの情報。こちらでは
@@ -288,6 +288,3 @@ SF2(FitomSf2IF)デバイスを持つ。
   合わせて未決。「OPLL系」節(197行目付近)は「OPLLもキーオン/キーオフのたびにEGT/RRを
   書き換える」としているが誤り(OPLL系は静的な変換。worklog 3.82)。方針が決まるまで
   直していない。
-- `config_schema/profile.schema.json`の`devices[].engine`の`examples`が
-  `["YMEngine", "AYEngine"]`のまま(現行の値は`"engines/YMFMEngine"`等)。FITOM_X側の
-  原本のdriftで、写しは直さない方針のため本体側の更新を待つ。
