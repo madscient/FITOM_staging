@@ -63,6 +63,14 @@ SF2(FitomSf2IF)デバイスを持つ。
 初期化が終わり、`Failed to create HWPort`・`unknown chip`・エラーが0件であることを確認した
 (**確認済み**、2026年12月16日)。出た警告は4節の既知の項目(`emu_psg_stereo`)だけ。
 `fitom_hw.dll`(FitomHwIF)も配置されている。
+
+`config_schema/`はFITOM_X `2d2eb19`の写しで、上の表のFITOM_Xより新しい。`2d2eb19`で
+`*.samplezonebank.json`に足された`wave_table_header`(OPL4 AWMで、純正ROMを残してRAMに足した
+波形384〜511番のヘッダ表の位置)を書いたバンクは、スキーマの検証は通るが、上の表のFITOM_Xでは
+この項目が黙って無視され、384番以降の波形が正しく鳴らない(FITOM_X側からの情報。こちらでは
+**未検証**)。使うバンクを置くときは、`bin/`を`2d2eb19`以降のビルドに入れ替える。今のバンクは
+どれも使っていない(worklog 3.89)。
+
 ## 3. ドキュメント
 
 - `docs/manuals/`: 利用者向けリファレンス。`README.md`が起点
