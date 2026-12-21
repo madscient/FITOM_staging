@@ -65,6 +65,7 @@ FITOM_staging/
 ├── bin/                    実行ファイル・プラグイン置き場 (.gitignore 対象)
 │   ├── fitom_cli(.exe)     FITOM_X 本体 (コンソール版)
 │   ├── fitom_gui(.exe)     FITOM_X 本体 (GUI版)
+│   ├── fitom_render(.exe)  SMF を WAV に変換するコマンド (FITOM_X)
 │   ├── FitomEmuIF.dll/.so
 │   ├── fitom_hw.dll/.so
 │   └── engines/

@@ -11,6 +11,7 @@
     bin/
       fitom_cli.exe       FITOM_X 本体 (コンソール版)
       fitom_gui.exe       FITOM_X 本体 (GUI版)
+      fitom_render.exe    SMF を WAV に変換するコマンド (FITOM_X)
       FitomEmuIF.dll      FMエンジン内蔵エミュレーター統合プラグイン (FitomEmuIF)
       fitom_hw.dll        物理チップ用プラグイン (FitomHwIF)
       engines/
@@ -245,6 +246,7 @@ Copy-IfExists "$($Projects.PatchEditor)\assets" "$Bin\"
 # FITOM_X 本体
 Copy-IfExists "$($Projects.FitomX)\fitom_gui.exe" "$Bin\"
 Copy-IfExists "$($Projects.FitomX)\fitom_cli.exe" "$Bin\"
+Copy-IfExists "$($Projects.FitomX)\fitom_render.exe" "$Bin\"
 Copy-IfExists "$($Projects.FitomX)\*.dll" "$Bin\"
 Copy-IfExists "$($Projects.FitomX)\assets" "$Bin\"
 
