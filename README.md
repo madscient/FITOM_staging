@@ -169,6 +169,7 @@ cd FITOM_staging
 Windows では、各プロジェクトの更新(早送り)とビルドもまとめて行える。各プロジェクトの
 ビルドディレクトリは一度構成しておく必要がある(場所は `setup.ps1` の先頭の一覧)。
 FITOM_X は GUI を含む構成を使うので、`cmake --preset windows-vs2026-x64-gui-imgui` で構成する。
+FitomHwIF の構成には、FTDI の D2XX ドライバのパッケージ(`ftd2xx.h`)が要る(FitomHwIF の README を参照)。
 
 ```powershell
 .\setup.ps1 -Pull -Build

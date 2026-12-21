@@ -40,15 +40,15 @@ SF2(FitomSf2IF)デバイスを持つ。
 ## 2. `bin/`
 
 `bin/`はgit管理外で、マシンごとに中身が違う。下の表は、最後にビルドしたマシンで
-2026年12月15日に`.\setup.ps1 -Pull -Build`でRelease版をビルドし、配置したときのコミット
-(worklog 3.87)。他のマシンの`bin/`がこの状態だとは限らない。そのマシンの`bin/`の中身は
+2026年12月21日に`.\setup.ps1 -Pull -Build`でRelease版をビルドし、配置したときのコミット
+(worklog 3.92)。他のマシンの`bin/`がこの状態だとは限らない。そのマシンの`bin/`の中身は
 `bin/build_info.json`で分かる(`setup.ps1`が書く)。
 
 | リポジトリ | コミット |
 |---|---|
-| FITOM_X | `503ff47` |
+| FITOM_X | `8f9fee8`(この後の、文書だけのコミット1件を含む) |
 | FitomEmuIF | `3d16a0f` |
-| FitomHwIF | `99e74b3` |
+| FitomHwIF | `ef6a924` |
 | FitomSf2IF | `b64b307` |
 | YMEngine | `e82b7ec`(ymfmはymfm-fixの`b0c1d2a`) |
 | FMgenEngine | `4e3e82e` |
@@ -57,19 +57,19 @@ SF2(FitomSf2IF)デバイスを持つ。
 | SAASoundEngine | `7c30ab4` |
 | DSGemuEngine | `f7834f6` |
 | Y8960emu | `40298b9` |
-| FITOM_patch_editor | `e2e0ecc` |
+| FITOM_patch_editor | `9f45f3a` |
 
 この状態で全17プロファイルを`tools/launch_check/launch_all.ps1`で起動し、全プロファイルで
 初期化が終わり、`Failed to create HWPort`・`unknown chip`・エラーが0件であることを確認した
-(**確認済み**、2026年12月16日)。出た警告は4節の既知の項目(`emu_psg_stereo`)だけ。
+(**確認済み**、2026年12月21日)。出た警告は、4節の既知の項目(`emu_psg_stereo`の155件)と、
+このマシンに`sf2/`が無いことによる`SF2 phdr parse: cannot open`(各6件)だけ。
 `fitom_hw.dll`(FitomHwIF)も配置されている。
 
-`config_schema/`はFITOM_X `8e60629`の写しで、上の表のFITOM_Xより新しい。`2d2eb19`で
-`*.samplezonebank.json`に足された`wave_table_header`(OPL4 AWMで、純正ROMを残してRAMに足した
-波形384〜511番のヘッダ表の位置)を書いたバンクは、スキーマの検証は通るが、上の表のFITOM_Xでは
-この項目が黙って無視され、384番以降の波形が正しく鳴らない(FITOM_X側からの情報。こちらでは
-**未検証**)。使うバンクを置くときは、`bin/`を`2d2eb19`以降のビルドに入れ替える。今のバンクは
-どれも使っていない(worklog 3.89)。
+`config_schema/`はFITOM_X `8e60629`の写し。`*.samplezonebank.json`の`wave_table_header`
+(OPL4 AWMで、純正ROMを残してRAMに足した波形384〜511番のヘッダ表の位置)は、FITOM_X `2d2eb19`
+以降で効く。それより前のビルドの`bin/`では黙って無視され、384番以降の波形が正しく鳴らない
+(FITOM_X側からの情報。こちらでは**未検証**)。上の表のFITOM_Xには入っている。ほかのマシンで
+使うバンクを鳴らすときは、先に`bin/`を入れ替える。今のバンクはどれも使っていない(worklog 3.89)。
 
 ## 3. ドキュメント
 
@@ -196,6 +196,12 @@ SF2(FitomSf2IF)デバイスを持つ。
 - **`setup.sh`が`setup.ps1`と食い違っている**(worklog 3.71): `setup.sh`は動作実績が無く、
   `setup.ps1`への変更に追従していないため、動作が相当食い違っているはず(ユーザーからの情報)。
   `-Pull`/`-Build`相当も無い。Linux/macOSで使うときに`setup.ps1`と突き合わせて直す。
+- **`setup.ps1`がFitomHwIFの定義ファイルを写さない**(worklog 3.92): FitomHwIFのビルドは、
+  `chip_waits.json`・`msxgca_cartridges.json`・`rebirth_modules.json`を`fitom_hw.dll`の隣に
+  置くが、`setup.ps1`は`*.dll`しか写さないため、`bin/`には入らない(**確認済み**)。FitomHwIFは
+  既定では、これらをプロファイルか`fitom_hw.dll`と同じフォルダから探す(FitomHwIFの
+  `docs/profile-reference.md`)。実機を使うプロファイルが今は無いので、影響は出ていない。実機の
+  プロファイルを作るときに、3つを写す行を`setup.ps1`に足す。
 - **ADPCM-B抜粋バンクが未参照**(worklog 3.63): `wavs_y8950_adpcmb_excerpt`は
   通常のADPCM-Bプリセットとの割り当て方を検討中のため、意図的にどこからも参照して
   いない。ADPCM-Bは親チップが違っても1つのメモリイメージに束ねられるため、

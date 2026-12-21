@@ -97,6 +97,12 @@ bin/ roms/ wavs/ sf2/ logs/ dist/   git管理外
   upstream無し・サブモジュールの中の未コミットの変更か未公開のコミット)が1つでもあれば、
   どれも動かさずに中止するので、そのリポジトリを手で片付けてから再実行する。`setup.ps1`は
   古い名前のDLLを消さない。
+- `-Build`が`is not a full path to an existing compiler tool`で止まったら、Visual Studioの更新で
+  コンパイラの版が替わり、ビルドフォルダが無くなった場所を覚えている。失敗したときにCMakeが
+  その記録を消すので、同じリポジトリで`cmake <ビルドフォルダ>`をもう一度走らせれば通る
+  (フォルダは消さない)。vcpkgを使うリポジトリでは、続けて外部ライブラリの組み直しが走る。
+- FitomHwIFは、WindowsではFTDIのD2XXの`ftd2xx.h`が無いと構成できない。ドライバの
+  パッケージを展開したフォルダを`-DFTD2XX_DIR=`で一度渡せば、ビルドフォルダが覚える。
 - FITOM_Xは、GUIを含む構成(`windows-vs2026-x64-gui-imgui`)でビルドしたものを配置する。
   `windows-vs2026-x64`の構成は`fitom_gui.exe`を組まず、そのフォルダには以前に組んだ古い
   ものが残っていることがある。
