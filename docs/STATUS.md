@@ -65,7 +65,7 @@ SF2(FitomSf2IF)デバイスを持つ。
 このマシンに`sf2/`が無いことによる`SF2 phdr parse: cannot open`(各6件)だけ。
 `fitom_hw.dll`(FitomHwIF)も配置されている。
 
-`config_schema/`はFITOM_X `8e60629`の写し。`*.samplezonebank.json`の`wave_table_header`
+`config_schema/`はFITOM_X `f016062`の写し。`*.samplezonebank.json`の`wave_table_header`
 (OPL4 AWMで、純正ROMを残してRAMに足した波形384〜511番のヘッダ表の位置)は、FITOM_X `2d2eb19`
 以降で効く。それより前のビルドの`bin/`では黙って無視され、384番以降の波形が正しく鳴らない
 (FITOM_X側からの情報。こちらでは**未検証**)。上の表のFITOM_Xには入っている。ほかのマシンで
@@ -142,9 +142,10 @@ SF2(FitomSf2IF)デバイスを持つ。
   ドラムのprog 15。対応する本体側の修正(FITOM_X `830e59a`)込みのバイナリは配置済み。
   確かめたのはJSON構文・スキーマ検証と、全610ゾーンの鍵域・波形番号・校正値がLinuxの
   `yrw801.c`と一致すること(**確認済み**、worklog 3.94)だけ。鳴れば
-  AWMのROMイメージのロード(worklog 3.22)も確かめたことになる。今のFITOM_Xは1ノートに
-  最初に当たるゾーンしか鳴らさない(**読解のみ**、worklog 3.94)ので、鍵域の重なるゾーンを
-  持つ46音色では、2つ目以降の重ねは鳴らない
+  AWMのROMイメージのロード(worklog 3.22)も確かめたことになる。FITOM_X `f016062`以降は、
+  ノートとベロシティに当たるゾーンを全部同時に鳴らす(FITOM_X側からの情報、worklog 3.95)。
+  鍵域の重なるゾーンを持つ46音色は、1ノートでAWMのチャンネルを2つ使う(重なりの数は
+  **確認済み**: スクリプトで数えた)
 - [ ] Y8950のADPCM-B(CC#0=81)が鳴る(イメージのロード、worklog 3.22)
 
 **OPLLEX: `emu_opll` / `emu_opll_stereo` / `fmall`**
