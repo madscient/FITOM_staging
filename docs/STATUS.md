@@ -40,17 +40,17 @@ SF2(FitomSf2IF)デバイスを持つ。
 ## 2. `bin/`
 
 `bin/`はgit管理外で、マシンごとに中身が違う。下の表は、最後にビルドしたマシンで
-2026年12月21日に`.\setup.ps1 -Pull -Build`でRelease版をビルドし、配置したときのコミット
-(worklog 3.92)。他のマシンの`bin/`がこの状態だとは限らない。そのマシンの`bin/`の中身は
+2026年12月23日に`.\setup.ps1 -Build`でRelease版をビルドし、配置したときのコミット
+(worklog 3.96)。他のマシンの`bin/`がこの状態だとは限らない。そのマシンの`bin/`の中身は
 `bin/build_info.json`で分かる(`setup.ps1`が書く)。
 
 | リポジトリ | コミット |
 |---|---|
-| FITOM_X | `8f9fee8`(この後の、文書だけのコミット1件を含む) |
+| FITOM_X | `4cf76ff`(`f016062`の後は、文書だけのコミット2件) |
 | FitomEmuIF | `3d16a0f` |
 | FitomHwIF | `ef6a924` |
 | FitomSf2IF | `b64b307` |
-| YMEngine | `e82b7ec`(ymfmはymfm-fixの`b0c1d2a`) |
+| YMEngine | `0e16efd`(ymfmはymfm-fixの`7c4ea3a`) |
 | FMgenEngine | `4e3e82e` |
 | DSAemuEngine | `16906c1` |
 | EPSGemuEngine | `72f70d6` |
@@ -61,7 +61,7 @@ SF2(FitomSf2IF)デバイスを持つ。
 
 この状態で全17プロファイルを`tools/launch_check/launch_all.ps1`で起動し、全プロファイルで
 初期化が終わり、`Failed to create HWPort`・`unknown chip`・エラーが0件であることを確認した
-(**確認済み**、2026年12月21日)。出た警告は、4節の既知の項目(`emu_psg_stereo`の155件)と、
+(**確認済み**、2026年12月23日)。出た警告は、4節の既知の項目(`emu_psg_stereo`の155件)と、
 このマシンに`sf2/`が無いことによる`SF2 phdr parse: cannot open`(各6件)だけ。
 `fitom_hw.dll`(FitomHwIF)も配置されている。
 

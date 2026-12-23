@@ -76,6 +76,9 @@ $Projects = @{
     DSGemuEngine = "..\DSGemuEngine\build\bin\$BuildType"
     Y8960emu = "..\Y8960emu\build\bin\$BuildType"
 }
+# 相対のままだとカレントディレクトリから引かれ、別のリポジトリで走らせると、そちらの同じ名前の
+# ファイルを黙って写す
+foreach ($k in @($Projects.Keys)) { $Projects[$k] = Join-Path $Stage $Projects[$k] }
 
 # ── 各プロジェクトのリポジトリとビルドディレクトリ (-Pull / -Build 用) ────────
 $Repos = [ordered]@{
@@ -265,7 +268,7 @@ Copy-IfExists "$($Projects.DSGemuEngine)\DSGemuEngine.dll" "$Bin\engines\"
 Copy-IfExists "$($Projects.Y8960emu)\Y8960emuEngine.dll" "$Bin\engines\"
 
 # ── その他 ───────────────────────────────────────────────────────────────────
-Copy-IfExists ".\config\fitom.conf.json" "$Bin\"
+Copy-IfExists (Join-Path $Stage "config\fitom.conf.json") "$Bin\"
 Write-BuildInfo $Bin
 New-Item -ItemType Directory -Force -Path "$Stage\dist" | Out-Null
 New-Item -ItemType Directory -Force -Path "$Stage\logs" | Out-Null
